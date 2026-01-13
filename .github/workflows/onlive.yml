@@ -1,0 +1,16 @@
+name: Keep Render App Awake
+
+# Runs every 10 minutes
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # every 10 minutes (UTC)
+  workflow_dispatch:        # optional manual trigger
+
+jobs:
+  ping-render-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Site
+        run: |
+          echo "Pinging Render site..."
+          curl -s https://pyserver-j0du.onrender.com/ > /dev/null
